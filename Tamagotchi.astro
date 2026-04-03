@@ -1,0 +1,1223 @@
+---
+const comments = [
+  "I built this site with Claude 😎",
+  "Click me!",
+  "TypeScript > JavaScript, fight me",
+  "Currently vibing in Lisbon ☀️",
+  "Ship it! Fix it later!",
+  "One more commit...",
+  "AI agents are the future",
+  "Bom dia! 🇵🇹",
+  "Open source everything",
+  "Who needs sleep when you can code?",
+  "This card is my favorite",
+  "Hire me? 👀",
+  "*debugs aggressively*",
+  "brb, getting pastéis de nata",
+  "I mass vibe coded this",
+  "Vim or VS Code? Yes.",
+  "127.0.0.1 sweet 127.0.0.1",
+  "It works on my machine ¯\\_(ツ)_/¯",
+  "Have you tried turning it off and on?",
+  "I run on espresso and commits",
+  "This site has 0 bugs. Trust me.",
+  "Tailwind > writing CSS by hand",
+  "I'm the best Tamagotchi on the internet",
+  "Astro is pretty fast tbh",
+  "I know your scroll position 👀",
+  "*pretends to code*",
+  "npm install happiness",
+  "The real MVP is the deploy button",
+  "I speak fluent console.log",
+  "Touch grass? I touch keyboards.",
+  "Lisbon sunsets > everything",
+  "Don't forget to star the repos ⭐",
+  "I was mass vibe coded into existence",
+  "Lenny told me to say hi",
+  "Are you still reading these? 😄",
+  "I live rent-free on this website",
+  "console.log('hello world')",
+  "sudo make me a sandwich",
+  "I'm pixel-perfect",
+  "404: sleep not found",
+  "My favorite color is #c45d3e",
+  "I run on 60fps and dreams",
+  "Async/await for my pizza delivery",
+  "I'm not a bug, I'm a feature",
+  "Lenny's code review: LGTM 👍",
+  "The internet is my playground",
+  "I was born in a <div>",
+  "My therapist is Stack Overflow",
+  "I dream in TypeScript",
+  "Coffee.js has loaded",
+  "Error 418: I'm a teapot",
+  "My memory is garbage collected",
+  "I'm O(1) handsome",
+  "This website runs on vibes",
+  "I have 99 problems but a pixel ain't one",
+  "The cloud is just someone else's computer",
+  "I cache my emotions",
+  "Version 1.0 of me was buggier",
+  "I'm responsive on all devices",
+  "My heart rate is 60bpm (beats per minute)",
+  "I've been mass vibe coded since day 1",
+  "Web3? I'm still on Web1 vibes",
+  "My blood type is JavaScript",
+  "I flex but I don't grid... wait",
+  "CSS is my cardio",
+  "Loading personality... done!",
+  "Ping me at localhost",
+  "I'm cached in your browser now 😏",
+  "I was server-side rendered",
+  "I'm a progressive web pet",
+  "My SSL certificate is valid",
+  "I'm hosted on vibes and Hetzner",
+  "Lenny pays my hosting bill",
+  "I'm tree-shakeable",
+  "My bounce rate is 0%. I never leave.",
+  "I'm the above-the-fold content",
+  "SEO optimized pet right here",
+  "Core Web Vitals: all green",
+  "First Contentful Pet",
+  "Largest Contentful Pet",
+  "Cumulative Layout Pet",
+  "I prevent CLS by staying still... sometimes",
+  "rm -rf / just kidding 😱",
+  "chmod 777 my heart",
+  "I'm deployable to any card",
+  "Hot Module Replacement: me",
+  "I'm the dev dependency nobody asked for",
+  "npm audit: 0 vulnerabilities (in me)",
+  "git blame: Lenny",
+  "I was rebased from a cooler branch",
+  "Cherry-picked from the best commits",
+  "I'm in the main branch of life",
+  "HEAD -> happiness",
+  "My PR was approved with 0 comments",
+  "Merge conflict with reality",
+  "Stashing my feelings for later",
+];
+
+const nightComments = [
+  "*yawns* It's late...",
+  "Can I go to sleep now?",
+  "Night mode activated 🌙",
+  "Even pixels need rest",
+  "Coding at night hits different",
+  "The stars over Lisbon are nice",
+  "One more commit then bed",
+  "My circadian rhythm is all CSS",
+  "Dark mode? No, it's just nighttime",
+  "The moon is my nightlight 🌙",
+];
+
+const sleepComments = [
+  "zzZ...",
+  "*snoring*",
+  "Five more minutes...",
+  "*dreaming of code*",
+];
+
+const wakeUpComments = [
+  "WHAT?! I'M AWAKE!",
+  "I wasn't sleeping!",
+  "Huh?! What happened?!",
+  "Don't sneak up on me!",
+  "*screams in pixel*",
+];
+
+const cardCommentMap = {
+  hero: [
+    "That's my boss right there",
+    "Looking good, Lenny!",
+    "I live on this card rent-free",
+    "The beard is magnificent btw",
+    "Hey that's the guy who made me!",
+  ],
+  building: [
+    "AgentCheck is gonna be HUGE",
+    "Ship it ship it ship it!",
+    "I believe in this project",
+    "When's the launch? I'm excited!",
+    "I helped build this. Kind of.",
+  ],
+  about: [
+    "Oh yeah, the backstory card",
+    "Click Read more, I dare you",
+    "Indie hacker life is the best life",
+    "This bio is too short. More drama please.",
+    "From Germany to Lisbon, what a journey",
+  ],
+  location: [
+    "Bom dia! 🇵🇹",
+    "Pastel de nata break?",
+    "The weather here is amazing",
+    "Surfing after work? Yes please",
+    "I love the trams here",
+  ],
+  projects: [
+    "This project is my favorite... don't tell the others",
+    "Look at those tech tags 😍",
+    "Click it! It's really good!",
+    "I may have mass vibe coded this one",
+    "Open source means you can see my bugs",
+  ],
+  quote: [
+    "Words to live by",
+    "I have this tattooed. In binary.",
+    "My personal mantra",
+    "Lenny actually lives by this",
+    "Ship. Fast. Learn. Faster.",
+  ],
+  clock: [
+    "Tick tock tick tock...",
+    "Is it coffee time yet?",
+    "Time flies when you're coding",
+    "What timezone are YOU in?",
+    "I sync with NTP. Very accurate.",
+  ],
+  languages: [
+    "Ich spreche auch Deutsch!",
+    "Bom dia! Tudo bem?",
+    "Multilingual pixel pet here",
+    "Guten Tag! Bom dia! Hello!",
+    "Portuguese is hard ngl",
+  ],
+  github: [
+    "My home! 🏠",
+    "All my repos live here",
+    "Star the repos or I'll cry",
+    "Green squares = happiness",
+    "git commit -m 'pet was here'",
+  ],
+  techstack: [
+    "I know all of these!",
+    "TypeScript is my love language",
+    "Missing: Tamagotchi.js",
+    "Claude Code is the real MVP",
+    "Docker containers are just pet houses",
+  ],
+  claude: [
+    "My creator! Hi Claude! 👋",
+    "I was mass vibe coded by Claude",
+    "Best AI, no bias",
+    "Claude > GPT, fight me",
+    "We're basically family",
+  ],
+  twitter: [
+    "Follow for hot takes",
+    "The bird app... wait, it's X now",
+    "Tweet tweet... wait, post post?",
+    "Hot takes incoming",
+    "Social media is for builders",
+  ],
+  email: [
+    "Send an email! He responds!",
+    "This is the action button!",
+    "DO IT. Click it.",
+    "Lenny checks email at 3am",
+    "The CTA button. Very important.",
+  ],
+  askme: [
+    "I know about all of these topics",
+    "AI Agents is the hot one",
+    "Ask HIM, not me. I'm a pet.",
+    "Vibe Coding is my specialty",
+    "These tags are basically my resume",
+  ],
+  collab: [
+    "He really is open to collaborate",
+    "Hire this man",
+    "Available and talented!",
+    "Best collab partner, trust me",
+    "I'm part of the deal btw",
+  ],
+  marquee: [
+    "Wheee the words go brrr",
+    "I get dizzy watching this",
+    "So many buzzwords",
+    "I want my name on this ticker",
+    "Build in Public is my vibe",
+  ],
+};
+
+const angryComments = [
+  "HEY! Put me down! 😡",
+  "I don't like this!!",
+  "STOOOP 😤",
+  "This is NOT okay!",
+  "I'm not a toy!!",
+  "Let go of me!",
+  "AHHHHH!",
+  "I'm telling Claude about this",
+  "My code will have bugs now 😤",
+  "Rude.",
+  "Is this a drag event? I HATE drag events!",
+  "I did NOT consent to this",
+  "This is harassment!!",
+  "Put. Me. Down. NOW.",
+  "I'm shaking and it's not CSS animation",
+  "*screams in JavaScript*",
+  "You'll regret this when I control the AI",
+  "This is going in my commit message",
+  "My getBoundingClientRect is NOT happy",
+  "HELP! USER IS HOSTILE!",
+];
+
+const thrownComments = [
+  "AAAAAHHH!! 😱",
+  "WHY WOULD YOU DO THAT",
+  "I'm filing a bug report",
+  "*angry pixel noises*",
+  "That's it, I'm mass deleting node_modules",
+  "..ouch",
+  "This is a violation of the Geneva Convention",
+  "My CSS transforms are NOT designed for this",
+  "I'm calling the web inspector",
+  "MAYDAY MAYDAY MAYDAY",
+  "Tell my repos I loved them",
+  "git revert THIS",
+  "I just lost all my unsaved state 😭",
+  "That's a 10x throw. Hire this person.",
+  "*ragdolls through the viewport*",
+];
+---
+
+<div id="tamagotchi" class="absolute pointer-events-none z-50" style="display: none;">
+  <div id="tama-body" class="pointer-events-auto cursor-grab relative" title="Grab me!">
+    <div id="tama-bubble" class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-tile border border-tile-border rounded-lg px-3 py-1.5 text-xs text-dark whitespace-nowrap opacity-0 transition-opacity duration-300 shadow-md" style="max-width: 200px; white-space: normal;">
+      <span id="tama-text"></span>
+      <div class="absolute top-full left-1/2 -translate-x-1/2 w-2 h-2 bg-tile border-r border-b border-tile-border rotate-45 -mt-1"></div>
+    </div>
+    <!-- Balloon (hidden by default) -->
+    <svg id="tama-balloon" width="20" height="30" viewBox="0 0 20 30" class="absolute -top-7 left-1/2 -translate-x-1/2" style="display: none;">
+      <ellipse cx="10" cy="10" rx="8" ry="10" fill="#c45d3e" opacity="0.9" />
+      <line x1="10" y1="20" x2="10" y2="30" stroke="#8a8078" stroke-width="0.8" />
+    </svg>
+    <svg width="32" height="32" viewBox="0 0 16 16" class="drop-shadow-sm" id="tama-svg">
+      <rect x="5" y="4" width="6" height="7" rx="2" fill="#c45d3e" />
+      <rect x="4" y="1" width="8" height="6" rx="2" fill="#f5c9a8" />
+      <rect x="4" y="1" width="8" height="2" rx="1" fill="#c9943a" />
+      <rect id="tama-eye-l" x="6" y="4" width="1" height="1" rx="0.5" fill="#1c1917" />
+      <rect id="tama-eye-r" x="9" y="4" width="1" height="1" rx="0.5" fill="#1c1917" />
+      <rect id="tama-mouth" x="7" y="6" width="2" height="0.5" rx="0.25" fill="#1c1917" />
+      <rect id="tama-arm-l" x="3" y="5" width="2" height="1" rx="0.5" fill="#f5c9a8" style="display:none" />
+      <rect id="tama-arm-r" x="11" y="5" width="2" height="1" rx="0.5" fill="#f5c9a8" style="display:none" />
+      <rect x="6" y="11" width="2" height="3" rx="0.5" fill="#2d4a7a" />
+      <rect x="9" y="11" width="2" height="3" rx="0.5" fill="#2d4a7a" />
+      <rect x="5" y="13" width="3" height="2" rx="0.5" fill="#1c1917" />
+      <rect x="8" y="13" width="3" height="2" rx="0.5" fill="#1c1917" />
+    </svg>
+  </div>
+</div>
+
+<style>
+  @keyframes tama-idle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  @keyframes tama-jump {
+    0% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-20px) scale(1.1, 0.9); }
+    50% { transform: translateY(-30px) scale(0.9, 1.1); }
+    80% { transform: translateY(-5px) scale(1.05, 0.95); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes tama-squish {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.3, 0.7); }
+    60% { transform: scale(0.9, 1.1); }
+    100% { transform: scale(1); }
+  }
+  @keyframes tama-shake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-15deg); }
+    40% { transform: rotate(12deg); }
+    60% { transform: rotate(-10deg); }
+    80% { transform: rotate(8deg); }
+  }
+  @keyframes tama-dizzy {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes tama-backflip {
+    0% { transform: translateY(0) rotate(0deg); }
+    40% { transform: translateY(-25px) rotate(180deg); }
+    70% { transform: translateY(-10px) rotate(360deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+  }
+  #tama-body.backflip { animation: tama-backflip 0.6s ease-out; }
+  #tama-body { animation: tama-idle 2s ease-in-out infinite; }
+  #tama-body.jumping { animation: tama-jump 0.6s ease-out; }
+  #tama-body.squished { animation: tama-squish 0.4s ease-out; }
+  #tama-body.grabbed { animation: tama-shake 0.3s ease-in-out infinite; cursor: grabbing; }
+  #tama-body.thrown { animation: tama-dizzy 0.3s linear infinite; }
+  @keyframes tama-float {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  #tama-body.floating { animation: tama-float 1.5s ease-in-out infinite; }
+
+  @keyframes tama-sleep {
+    0%, 100% { transform: rotate(90deg) translateY(0); }
+    50% { transform: rotate(90deg) translateY(-2px); }
+  }
+  #tama-body.sleeping { animation: tama-sleep 3s ease-in-out infinite; }
+  @keyframes tama-sit {
+    0%, 100% { transform: translateY(6px); }
+    50% { transform: translateY(5px); }
+  }
+  #tama-body.sitting { animation: tama-sit 4s ease-in-out infinite; }
+  @keyframes tama-zzz-unused {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
+    100% { opacity: 0; transform: translate(8px, -18px) scale(1.2); }
+  }
+  .tama-zzz {
+    position: absolute;
+    top: -10px;
+    right: -4px;
+    font-size: 10px;
+    pointer-events: none;
+    display: none;
+    animation: tama-zzz 2s ease-out infinite;
+    color: #8a8078;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #tama-body, #tama-body.jumping, #tama-body.squished, #tama-body.grabbed, #tama-body.thrown, #tama-body.sleeping { animation: none; }
+  }
+</style>
+
+<script define:vars={{ comments, angryComments, thrownComments, nightComments, sleepComments, wakeUpComments, cardCommentMap }}>
+  const CHAR_W = 32, CHAR_H = 32;
+  const tama = document.getElementById('tamagotchi');
+  const body = document.getElementById('tama-body');
+  const bubble = document.getElementById('tama-bubble');
+  const text = document.getElementById('tama-text');
+  const mouthEl = document.getElementById('tama-mouth');
+  const eyeL = document.getElementById('tama-eye-l');
+  const eyeR = document.getElementById('tama-eye-r');
+  const armL = document.getElementById('tama-arm-l');
+  const armR = document.getElementById('tama-arm-r');
+
+  const balloonEl = document.getElementById('tama-balloon');
+  let currentTile = null, bubbleTimeout = null;
+  let lastScrollY = window.scrollY, scrollJumpCooldown = false;
+  let isDragging = false, isThrown = false, isBalloon = false, isSleeping = false;
+  let lockedX = null; // when set, reposition keeps this X instead of randomizing
+  let dragOffsetX = 0, dragOffsetY = 0;
+  let mouseHistory = []; // for velocity tracking
+  let jumpInterval = null;
+  let sleepTimer = null;
+  let zzzEl = null;
+
+  function getTiles() {
+    return Array.from(document.querySelectorAll('.animate-fade-in-up')).filter(
+      el => el.offsetWidth > 50 && el.offsetHeight > 40
+    );
+  }
+  function getVisibleTiles() {
+    const vTop = window.scrollY, vBottom = vTop + window.innerHeight;
+    return getTiles().filter(tile => {
+      const r = tile.getBoundingClientRect();
+      const absTop = r.top + window.scrollY;
+      return absTop + r.height > vTop + 50 && absTop < vBottom - 50;
+    });
+  }
+
+  function setPos(x, y, animate) {
+    if (animate) {
+      tama.style.transition = 'left 0.5s cubic-bezier(0.22,1,0.36,1), top 0.5s cubic-bezier(0.22,1,0.36,1)';
+    } else {
+      tama.style.transition = 'none';
+    }
+    tama.style.left = x + 'px';
+    tama.style.top = y + 'px';
+  }
+
+  function placeOnTile(tile, animate) {
+    const r = tile.getBoundingClientRect();
+    const sx = window.scrollX, sy = window.scrollY;
+    const minX = r.left + sx + 8, maxX = r.left + sx + r.width - CHAR_W - 8;
+    const x = minX + Math.random() * Math.max(0, maxX - minX);
+    const y = r.top + sy - CHAR_H + 4;
+    setPos(x, y, animate);
+    currentTile = tile;
+    lockedX = x;
+    // 30% chance to show a card-specific comment
+    if (Math.random() < 0.3) {
+      const cardComment = getCardComment(tile);
+      if (cardComment) setTimeout(() => showBubble(cardComment), 600);
+    }
+  }
+
+  function getCardComment(tile) {
+    const txt = (tile.textContent || '').toLowerCase();
+    if (txt.includes('lenny enderle') && txt.includes('full')) return pick(cardCommentMap.hero);
+    if (txt.includes('currently building')) return pick(cardCommentMap.building);
+    if (txt.includes('about') && txt.includes('read more')) return pick(cardCommentMap.about);
+    if (txt.includes('lisbon') && !txt.includes('time') && !txt.includes('clock')) return pick(cardCommentMap.location);
+    if (txt.includes('ship fast') || txt.includes('learn faster')) return pick(cardCommentMap.quote);
+    if (txt.includes('lisbon time')) return pick(cardCommentMap.clock);
+    if (txt.includes('languages') || txt.includes('deutsch')) return pick(cardCommentMap.languages);
+    if (txt.includes('github') && !txt.includes('tech stack')) return pick(cardCommentMap.github);
+    if (txt.includes('tech stack')) return pick(cardCommentMap.techstack);
+    if (txt.includes('claude')) return pick(cardCommentMap.claude);
+    if (txt.includes('@lenny_enderle')) return pick(cardCommentMap.twitter);
+    if (txt.includes("let's build") || txt.includes('lets build')) return pick(cardCommentMap.email);
+    if (txt.includes('ask me about')) return pick(cardCommentMap.askme);
+    if (txt.includes('open to')) return pick(cardCommentMap.collab);
+    if (txt.includes('build in public') || txt.includes('indie') && txt.includes('hacker') && txt.includes('vibe')) return pick(cardCommentMap.marquee);
+    // Check for project cards (OG images or project-like content)
+    if (tile.querySelector('img') && (txt.includes('github.com') || txt.includes('source') || txt.includes('live'))) return pick(cardCommentMap.projects);
+    return null;
+  }
+
+  function findTileAt(px, py) {
+    for (const tile of getTiles()) {
+      const r = tile.getBoundingClientRect();
+      const sx = window.scrollX, sy = window.scrollY;
+      const left = r.left + sx, top = r.top + sy;
+      if (px >= left - 8 && px <= left + r.width + 8 && py >= top - CHAR_H && py <= top + r.height + 8) {
+        return tile;
+      }
+    }
+    return null;
+  }
+
+  function placeAtPositionOnTile(tile, px, py, animate) {
+    const r = tile.getBoundingClientRect();
+    const sx = window.scrollX, sy = window.scrollY;
+    const minX = r.left + sx, maxX = r.left + sx + r.width - CHAR_W;
+    const minY = r.top + sy - CHAR_H, maxY = r.top + sy + r.height - CHAR_H;
+    const x = Math.max(minX, Math.min(maxX, px - CHAR_W / 2));
+    const y = Math.max(minY, Math.min(maxY, py - CHAR_H / 2));
+    setPos(x, y, animate);
+    currentTile = tile;
+  }
+
+  function repositionOnCurrentTile() {
+    if (!currentTile || isDragging || isThrown || isBalloon) return;
+    const r = currentTile.getBoundingClientRect();
+    const sx = window.scrollX, sy = window.scrollY;
+    const minX = r.left + sx + 4, maxX = r.left + sx + r.width - CHAR_W - 4;
+    // Use lockedX if available, otherwise current position
+    const useX = lockedX !== null ? lockedX : parseFloat(tama.style.left);
+    const clampedX = Math.max(minX, Math.min(maxX, useX));
+    lockedX = clampedX;
+    setPos(clampedX, r.top + sy - CHAR_H + 4, false);
+    requestAnimationFrame(() => {
+      tama.style.transition = 'left 0.5s cubic-bezier(0.22,1,0.36,1), top 0.5s cubic-bezier(0.22,1,0.36,1)';
+    });
+  }
+
+  function showBubble(msg) {
+    text.textContent = msg;
+    bubble.style.opacity = '1';
+    clearTimeout(bubbleTimeout);
+    mouthEl.setAttribute('height', '1.5');
+    mouthEl.setAttribute('rx', '0.75');
+
+    // If near top of viewport, show bubble below instead of above
+    const tamaRect = tama.getBoundingClientRect();
+    if (tamaRect.top < 60) {
+      bubble.style.bottom = 'auto';
+      bubble.style.top = '100%';
+      bubble.style.marginTop = '8px';
+      bubble.style.marginBottom = '0';
+    } else {
+      bubble.style.bottom = '100%';
+      bubble.style.top = 'auto';
+      bubble.style.marginTop = '0';
+      bubble.style.marginBottom = '8px';
+    }
+
+    bubbleTimeout = setTimeout(() => {
+      bubble.style.opacity = '0';
+      mouthEl.setAttribute('height', '0.5');
+      mouthEl.setAttribute('rx', '0.25');
+    }, 3000);
+  }
+
+  function setFace(mode) {
+    if (mode === 'angry') {
+      eyeL.setAttribute('y', '3.5'); eyeR.setAttribute('y', '3.5');
+      eyeL.setAttribute('height', '1.5'); eyeR.setAttribute('height', '1.5');
+      mouthEl.setAttribute('y', '6.5'); mouthEl.setAttribute('width', '3'); mouthEl.setAttribute('height', '0.8');
+      armL.style.display = 'block'; armR.style.display = 'block';
+    } else if (mode === 'dizzy') {
+      eyeL.setAttribute('height', '0.3'); eyeR.setAttribute('height', '0.3');
+      mouthEl.setAttribute('width', '1'); mouthEl.setAttribute('height', '1'); mouthEl.setAttribute('rx', '0.5');
+    } else {
+      eyeL.setAttribute('y', '4'); eyeR.setAttribute('y', '4');
+      eyeL.setAttribute('height', '1'); eyeR.setAttribute('height', '1');
+      mouthEl.setAttribute('y', '6'); mouthEl.setAttribute('width', '2');
+      mouthEl.setAttribute('height', '0.5'); mouthEl.setAttribute('rx', '0.25');
+      armL.style.display = 'none'; armR.style.display = 'none';
+    }
+  }
+
+  function findNearestTile(x, y) {
+    let best = null, bestDist = Infinity;
+    for (const tile of getTiles()) {
+      const r = tile.getBoundingClientRect();
+      const sx = window.scrollX, sy = window.scrollY;
+      const cx = r.left + sx + r.width / 2, cy = r.top + sy + r.height / 2;
+      const d = Math.hypot(cx - x, cy - y);
+      if (d < bestDist) { bestDist = d; best = tile; }
+    }
+    return best;
+  }
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  const balloonComments = [
+    "I can't believe you did that 😤🎈",
+    "Floating back... NO THANKS TO YOU",
+    "This balloon costs you 3 GitHub stars",
+    "I'm billing you for this balloon 🎈",
+    "Never. Again. 😡🎈",
+    "At least the view is nice from up here",
+    "I'm writing a blog post about this abuse",
+    "🎈 Rescue balloon deployed. You monster.",
+    "I had to call Cloudflare for this balloon",
+    "The balloon was NOT in the sprint backlog",
+  ];
+
+  function balloonReturn() {
+    isBalloon = true;
+    isThrown = false;
+    body.classList.remove('thrown', 'grabbed', 'jumping');
+    body.classList.add('floating');
+    balloonEl.style.display = 'block';
+    setFace('angry');
+    showBubble(pick(balloonComments));
+
+    // Float up from bottom of viewport to a visible card
+    const tiles = getVisibleTiles();
+    const target = tiles.length ? tiles[Math.floor(Math.random() * tiles.length)] : getTiles()[0];
+    if (!target) { isBalloon = false; balloonEl.style.display = 'none'; return; }
+
+    const r = target.getBoundingClientRect();
+    const sx = window.scrollX, sy = window.scrollY;
+    const targetX = r.left + sx + r.width / 2 - CHAR_W / 2;
+    const targetY = r.top + sy - CHAR_H + 4;
+
+    // Start from below viewport
+    let posX = targetX;
+    let posY = window.scrollY + window.innerHeight + 50;
+    setPos(posX, posY, false);
+
+    let lastT = performance.now();
+    const floatSpeed = 120; // pixels per second upward
+
+    function floatFrame(t) {
+      if (!isBalloon) return;
+      const dt = (t - lastT) / 1000;
+      lastT = t;
+
+      // Float up + gentle horizontal wobble
+      posY -= floatSpeed * dt;
+      posX = targetX + Math.sin(t / 300) * 15;
+      setPos(posX, posY, false);
+
+      if (posY <= targetY) {
+        // Arrived!
+        isBalloon = false;
+        body.classList.remove('floating');
+        balloonEl.style.display = 'none';
+        currentTile = target;
+        lockedX = parseFloat(tama.style.left);
+        setFace('normal');
+        setTimeout(() => showBubble("I'm back. You're on thin ice. 🧊"), 500);
+        return;
+      }
+
+      requestAnimationFrame(floatFrame);
+    }
+    requestAnimationFrame(floatFrame);
+  }
+
+  // === DRAG ===
+  function startDrag(e) {
+    if (isThrown) return;
+    e.preventDefault();
+    e.stopPropagation();
+    resetSleepTimer();
+    isDragging = true;
+    const px = e.touches ? e.touches[0].pageX : e.pageX;
+    const py = e.touches ? e.touches[0].pageY : e.pageY;
+    dragOffsetX = px - parseFloat(tama.style.left);
+    dragOffsetY = py - parseFloat(tama.style.top);
+    mouseHistory = [{ x: px, y: py, t: Date.now() }];
+
+    body.classList.remove('jumping', 'squished');
+    body.classList.add('grabbed');
+    setFace('angry');
+    showBubble(pick(angryComments));
+  }
+
+  function moveDrag(e) {
+    if (!isDragging) return;
+    e.preventDefault();
+    const px = e.touches ? e.touches[0].pageX : e.pageX;
+    const py = e.touches ? e.touches[0].pageY : e.pageY;
+    setPos(px - dragOffsetX, py - dragOffsetY, false);
+    mouseHistory.push({ x: px, y: py, t: Date.now() });
+    if (mouseHistory.length > 5) mouseHistory.shift();
+  }
+
+  function endDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    body.classList.remove('grabbed');
+
+    // Calculate throw velocity
+    const now = Date.now();
+    const recent = mouseHistory.filter(p => now - p.t < 150);
+    let vx = 0, vy = 0;
+    if (recent.length >= 2) {
+      const first = recent[0], last = recent[recent.length - 1];
+      const dt = (last.t - first.t) / 1000 || 0.01;
+      vx = (last.x - first.x) / dt;
+      vy = (last.y - first.y) / dt;
+    }
+
+    const speed = Math.hypot(vx, vy);
+
+    if (speed > 300) {
+      // THROW!
+      throwCount++;
+      isThrown = true;
+      body.classList.add('thrown');
+      setFace('dizzy');
+      if (throwCount >= 3 && throwCount % 3 === 0) {
+        showBubble(pick([
+          "THAT'S IT. " + throwCount + " TIMES?! 🔥",
+          "RAGE MODE ACTIVATED!! 😡🔥",
+          throwCount + "x thrown. I'm keeping score.",
+          "You've thrown me " + throwCount + " times. WHY.",
+          "I'm adding a throw counter to the UI. " + throwCount + " so far.",
+          "Abuse report #" + throwCount + " filed.",
+        ]));
+      } else {
+        showBubble(pick(thrownComments));
+      }
+
+      let posX = parseFloat(tama.style.left);
+      let posY = parseFloat(tama.style.top);
+      let throwVx = vx * 0.3;
+      let throwVy = vy * 0.3;
+      const gravity = 1500;
+      let lastT = performance.now();
+
+      function throwFrame(t) {
+        const dt = (t - lastT) / 1000;
+        lastT = t;
+        throwVy += gravity * dt;
+        posX += throwVx * dt;
+        posY += throwVy * dt;
+        throwVx *= 0.98;
+
+        setPos(posX, posY, false);
+
+        // Off-screen? (right, left, or bottom) → balloon return
+        const pageW = document.documentElement.scrollWidth;
+        if (posX > pageW + 50 || posX < -80 || posY > document.body.scrollHeight + 200) {
+          body.classList.remove('thrown');
+          setTimeout(() => balloonReturn(), 800);
+          return;
+        }
+
+        // Check if landed on a tile
+        const tile = findTileAt(posX + CHAR_W / 2, posY + CHAR_H);
+        if (tile && throwVy > 0) {
+          const r = tile.getBoundingClientRect();
+          const sy = window.scrollY;
+          const tileTop = r.top + sy;
+          const tileBottom = tileTop + r.height;
+          if (posY + CHAR_H >= tileTop && posY + CHAR_H <= tileBottom + 20) {
+            isThrown = false;
+            body.classList.remove('thrown');
+            placeAtPositionOnTile(tile, posX + CHAR_W / 2, posY + CHAR_H / 2, false);
+            setFace('normal');
+            setTimeout(() => showBubble("..ouch 😵"), 300);
+            return;
+          }
+        }
+
+        requestAnimationFrame(throwFrame);
+      }
+      requestAnimationFrame(throwFrame);
+    } else {
+      // Just dropped (no throw velocity)
+      const dropX = parseFloat(tama.style.left) + CHAR_W / 2;
+      const dropY = parseFloat(tama.style.top) + CHAR_H;
+
+      // Check if over a card
+      const tile = findTileAt(dropX, dropY);
+      if (tile) {
+        // Snap to top edge of tile at horizontal drop position
+        const r = tile.getBoundingClientRect();
+        const sx = window.scrollX, sy = window.scrollY;
+        const clampX = Math.max(r.left + sx + 4, Math.min(r.left + sx + r.width - CHAR_W - 4, dropX - CHAR_W / 2));
+        const snapY = r.top + sy - CHAR_H + 4;
+        setPos(clampX, snapY, true);
+        currentTile = tile;
+        lockedX = clampX;
+        setFace('normal');
+        setTimeout(() => showBubble("Hmph. 😤"), 300);
+      } else {
+        // NOT over a card → fall down with gravity, then balloon back
+        const fallingComments = [
+          "NOOO you let me fall!! 😱",
+          "CATCH ME!!! 😭",
+          "I trusted you...",
+          "If I fall I will haunt your console.log",
+          "This is how mass vibe coded pets die",
+          "Tell my repos I loved them 😢",
+          "GRAVITY IS NOT MY FRIEND",
+          "I blame the user for this 😤",
+        ];
+        setFace('dizzy');
+        showBubble(pick(fallingComments));
+        body.classList.add('thrown');
+
+        let posX = parseFloat(tama.style.left);
+        let posY = parseFloat(tama.style.top);
+        let fallVy = 0;
+        const gravity = 1200;
+        let lastT = performance.now();
+        isThrown = true;
+
+        function fallFrame(t) {
+          const dt = (t - lastT) / 1000;
+          lastT = t;
+          fallVy += gravity * dt;
+          posY += fallVy * dt;
+          posX += Math.sin(t / 150) * 0.5; // wobble
+          setPos(posX, posY, false);
+
+          if (posY > window.scrollY + window.innerHeight + 100) {
+            isThrown = false;
+            body.classList.remove('thrown');
+            setTimeout(() => balloonReturn(), 600);
+            return;
+          }
+          requestAnimationFrame(fallFrame);
+        }
+        requestAnimationFrame(fallFrame);
+      }
+    }
+  }
+
+  body.addEventListener('mousedown', startDrag);
+  body.addEventListener('touchstart', startDrag, { passive: false });
+  window.addEventListener('mousemove', moveDrag);
+  window.addEventListener('touchmove', moveDrag, { passive: false });
+  window.addEventListener('mouseup', endDrag);
+  window.addEventListener('touchend', endDrag);
+
+  // === CLICK + DOUBLE-CLICK ===
+  let clickStart = 0;
+  let lastClickTime = 0;
+  let throwCount = 0;
+  body.addEventListener('mousedown', () => { clickStart = Date.now(); });
+  body.addEventListener('mouseup', (e) => {
+    if (Date.now() - clickStart < 200 && !isDragging && !isThrown) {
+      resetSleepTimer();
+      if (isSleeping) {
+        wakeUp();
+        return;
+      }
+
+      const now = Date.now();
+      // Double-click detection → backflip!
+      if (now - lastClickTime < 400) {
+        lastClickTime = 0;
+        body.classList.remove('squished', 'jumping', 'sitting');
+        void body.offsetWidth;
+        body.classList.add('backflip');
+        showBubble(pick(["BACKFLIP! 🤸", "Parkour!", "10/10 landing!", "Did you see that?!", "Pixel gymnastics!", "Ta-daaa! ✨"]));
+        setTimeout(() => body.classList.remove('backflip'), 600);
+        return;
+      }
+      lastClickTime = now;
+
+      body.classList.remove('squished');
+      void body.offsetWidth;
+      body.classList.add('squished');
+      eyeL.setAttribute('height', '0.3'); eyeR.setAttribute('height', '0.3');
+      setTimeout(() => { eyeL.setAttribute('height', '1'); eyeR.setAttribute('height', '1'); }, 150);
+      const pool = isNightInLisbon() ? comments.concat(nightComments) : comments;
+      showBubble(pick(pool));
+      setTimeout(() => body.classList.remove('squished'), 400);
+    }
+  });
+
+  // === JUMP ===
+  function jumpToTile(targetTile) {
+    if (isDragging || isThrown || isBalloon || isSleeping) return;
+
+    const targetR = targetTile.getBoundingClientRect();
+    const currentY = parseFloat(tama.style.top) || 0;
+    const targetY = targetR.top + window.scrollY - CHAR_H + 4;
+    const goingUp = targetY < currentY - 50;
+
+    if (goingUp) {
+      // Balloon flight upward — same zigzag style as balloonReturn
+      isBalloon = true;
+      balloonEl.style.display = 'block';
+      body.classList.remove('jumping');
+      body.classList.add('floating');
+
+      const startX = parseFloat(tama.style.left);
+      const startY = parseFloat(tama.style.top);
+      const targetR2 = targetTile.getBoundingClientRect();
+      const sx = window.scrollX, sy = window.scrollY;
+      const endX = targetR2.left + sx + Math.random() * Math.max(0, targetR2.width - CHAR_W);
+      const endY = targetR2.top + sy - CHAR_H + 4;
+      const floatSpeed = 120;
+
+      let posX = startX;
+      let posY = startY;
+      let lastT = performance.now();
+
+      function floatUp(t) {
+        if (!isBalloon) return;
+        const dt = (t - lastT) / 1000;
+        lastT = t;
+
+        // Float upward at steady speed
+        posY -= floatSpeed * dt;
+        // Zigzag wobble
+        posX = startX + (endX - startX) * ((startY - posY) / (startY - endY)) + Math.sin(t / 250) * 20;
+        setPos(posX, posY, false);
+
+        if (posY <= endY) {
+          isBalloon = false;
+          body.classList.remove('floating');
+          balloonEl.style.display = 'none';
+          setPos(endX, endY, false);
+          currentTile = targetTile;
+          lockedX = endX;
+          return;
+        }
+
+        requestAnimationFrame(floatUp);
+      }
+      requestAnimationFrame(floatUp);
+    } else {
+      // Normal jump downward/sideways
+      body.classList.remove('jumping');
+      void body.offsetWidth;
+      body.classList.add('jumping');
+      setTimeout(() => placeOnTile(targetTile, true), 200);
+      setTimeout(() => body.classList.remove('jumping'), 600);
+    }
+    if (Math.random() < 0.3) setTimeout(() => showBubble(pick(comments)), 700);
+  }
+
+  function jumpRandom() {
+    if (isDragging || isThrown || isSleeping) return;
+    const visible = getVisibleTiles();
+    if (!visible.length) return;
+    let next = visible[Math.floor(Math.random() * visible.length)];
+    let att = 0;
+    while (next === currentTile && att < 5) { next = visible[Math.floor(Math.random() * visible.length)]; att++; }
+    jumpToTile(next);
+  }
+
+  // === SCROLL ===
+  function onScroll() {
+    if (scrollJumpCooldown || isDragging || isThrown) return;
+    if (!currentTile) return;
+    const delta = window.scrollY - lastScrollY;
+    lastScrollY = window.scrollY;
+    if (Math.abs(delta) < 80) { repositionOnCurrentTile(); return; }
+    const r = currentTile.getBoundingClientRect();
+    if (r.bottom < 50 || r.top > window.innerHeight - 50) {
+      const viewCenter = window.scrollY + window.innerHeight / 2;
+      const sorted = getVisibleTiles()
+        .map(t => { const tr = t.getBoundingClientRect(); return { tile: t, dist: Math.abs(tr.top + window.scrollY + tr.height/2 - viewCenter) }; })
+        .sort((a,b) => a.dist - b.dist);
+      if (sorted.length) {
+        scrollJumpCooldown = true;
+        jumpToTile(sorted[0].tile);
+        setTimeout(() => scrollJumpCooldown = false, 1000);
+      }
+    } else {
+      repositionOnCurrentTile();
+    }
+  }
+
+  // === INIT ===
+  setTimeout(() => {
+    const tiles = getVisibleTiles();
+    if (!tiles.length) return;
+    tama.style.display = 'block';
+    placeOnTile(tiles[0], false);
+    setTimeout(() => showBubble("Hey! I'm Lenny's pet 👋"), 800);
+    (function loop() { setTimeout(() => { jumpRandom(); loop(); }, 6000 + Math.random() * 6000); })();
+  }, 3000);
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', repositionOnCurrentTile, { passive: true });
+
+  // === LAYOUT CHANGE DETECTION (e.g. About card expanding) ===
+  // Watch for any tile size changes — if our tile moved, mini-fall to next card below
+  let lastTileTop = null;
+  const layoutObserver = new ResizeObserver(() => {
+    if (!currentTile || isDragging || isThrown || isBalloon) return;
+    const r = currentTile.getBoundingClientRect();
+    const newTop = r.top + window.scrollY;
+
+    if (lastTileTop !== null && Math.abs(newTop - lastTileTop) > 20) {
+      // Layout shifted! Check if we're now floating in air
+      const myY = parseFloat(tama.style.top);
+      const expectedY = newTop - CHAR_H + 4;
+
+      if (myY < expectedY - 30) {
+        // We're floating above our card — do a mini fall
+        const quakeComments = [
+          "EARTHQUAKE!! 😱",
+          "The grid is shifting!!",
+          "Whoa whoa whoa!",
+          "Who opened that?!",
+          "My card moved! 😵",
+          "*falls dramatically*",
+        ];
+        setFace('dizzy');
+        showBubble(pick(quakeComments));
+        body.classList.add('thrown');
+
+        let posX = parseFloat(tama.style.left);
+        let posY = myY;
+        let fallVy = 0;
+        const gravity = 2000;
+        let lastT = performance.now();
+        isThrown = true;
+
+        function miniFall(t) {
+          const dt = (t - lastT) / 1000;
+          lastT = t;
+          fallVy += gravity * dt;
+          posY += fallVy * dt;
+          setPos(posX, posY, false);
+
+          // Check if landed on any tile
+          const tile = findTileAt(posX + CHAR_W / 2, posY + CHAR_H);
+          if (tile && fallVy > 0) {
+            const tr = tile.getBoundingClientRect();
+            const tileTop = tr.top + window.scrollY;
+            if (posY + CHAR_H >= tileTop && posY < tileTop + tr.height) {
+              isThrown = false;
+              body.classList.remove('thrown');
+              const snapY = tileTop - CHAR_H + 4;
+              setPos(posX, snapY, false);
+              currentTile = tile;
+              lockedX = posX;
+              lastTileTop = tileTop;
+              setFace('normal');
+              return;
+            }
+          }
+
+          // Safety: fallen too far
+          if (posY > window.scrollY + window.innerHeight + 100) {
+            isThrown = false;
+            body.classList.remove('thrown');
+            setTimeout(() => balloonReturn(), 400);
+            return;
+          }
+
+          requestAnimationFrame(miniFall);
+        }
+        requestAnimationFrame(miniFall);
+      } else {
+        // Just reposition normally
+        repositionOnCurrentTile();
+      }
+    }
+    lastTileTop = newTop;
+  });
+
+  // Observe all tiles for size changes
+  setTimeout(() => {
+    getTiles().forEach(tile => layoutObserver.observe(tile));
+  }, 4000);
+
+  // === NIGHT MODE ===
+  function isNightInLisbon() {
+    const h = new Date().toLocaleString('en-US', { timeZone: 'Europe/Lisbon', hour: 'numeric', hour12: false });
+    const hour = parseInt(h);
+    return hour >= 22 || hour < 6;
+  }
+
+  // === SLEEP MODE ===
+  function resetSleepTimer() {
+    clearTimeout(sleepTimer);
+    if (isSleeping) wakeUp();
+    if (isSitting) standUp();
+    startSitTimer();
+    sleepTimer = setTimeout(() => fallAsleep(), 30000);
+  }
+
+  let sleepBubbleInterval = null;
+  let isSitting = false;
+  let sitTimer = null;
+
+  function fallAsleep() {
+    if (isDragging || isThrown || isBalloon) return;
+    isSleeping = true;
+    isSitting = false;
+    body.classList.remove('jumping', 'squished', 'sitting');
+    body.classList.add('sleeping');
+    // Closed eyes
+    eyeL.setAttribute('height', '0.3');
+    eyeR.setAttribute('height', '0.3');
+    // Sleeping mouth
+    mouthEl.setAttribute('width', '1.5');
+    mouthEl.setAttribute('height', '0.3');
+    // Show zzZ in speech bubble, cycling
+    showBubble('💤 zzZ...');
+    sleepBubbleInterval = setInterval(() => {
+      if (!isSleeping) return;
+      showBubble(pick(['💤 zzZ...', '💤 ...zzZzz...', '💤 *snoring*', '💤 five more minutes...', '💤 *dreaming of code*', '💤 ...merge conflict...no...', '💤 ...deploying...zzZ...', '💤 *mumbles* ship it...']));
+    }, 5000);
+  }
+
+  function wakeUp() {
+    isSleeping = false;
+    clearInterval(sleepBubbleInterval);
+    body.classList.remove('sleeping');
+    setFace('normal');
+    showBubble(pick(wakeUpComments));
+    // Jump surprise
+    body.classList.remove('jumping');
+    void body.offsetWidth;
+    body.classList.add('jumping');
+    setTimeout(() => body.classList.remove('jumping'), 600);
+  }
+
+  // Sit down after 8s of idle (before sleep)
+  function startSitTimer() {
+    clearTimeout(sitTimer);
+    if (isSitting) standUp();
+    sitTimer = setTimeout(() => {
+      if (isDragging || isThrown || isBalloon || isSleeping) return;
+      sitDown();
+    }, 8000);
+  }
+
+  // Leg elements for sit animation
+  const legL = tama.querySelector('svg rect[x="6"][y="11"]');
+  const legR = tama.querySelector('svg rect[x="9"][y="11"]');
+  const shoeL = tama.querySelector('svg rect[x="5"][y="13"]');
+  const shoeR = tama.querySelector('svg rect[x="8"][y="13"]');
+
+  function sitDown() {
+    isSitting = true;
+    body.classList.remove('jumping', 'squished');
+    body.classList.add('sitting');
+    // Shorten legs + move shoes up
+    if (legL) { legL.setAttribute('height', '1'); }
+    if (legR) { legR.setAttribute('height', '1'); }
+    if (shoeL) { shoeL.setAttribute('y', '12'); }
+    if (shoeR) { shoeR.setAttribute('y', '12'); }
+    if (Math.random() < 0.4) {
+      showBubble(pick([
+        "*sits down*", "Taking a break", "Leg day? No thanks.",
+        "Ahh, much better", "I could sit here all day",
+        "*relaxes*", "Nice view from here", "Comfy card 😌",
+      ]));
+    }
+  }
+
+  function standUp() {
+    isSitting = false;
+    body.classList.remove('sitting');
+    // Restore legs
+    if (legL) { legL.setAttribute('height', '3'); }
+    if (legR) { legR.setAttribute('height', '3'); }
+    if (shoeL) { shoeL.setAttribute('y', '13'); }
+    if (shoeR) { shoeR.setAttribute('y', '13'); }
+  }
+
+  // Start the sleep timer
+  resetSleepTimer();
+
+  // === EYES FOLLOW CURSOR + mouse activity resets sleep ===
+  window.addEventListener('mousemove', (e) => {
+    // Any mouse movement resets sleep timer and wakes him up
+    resetSleepTimer();
+
+    if (isDragging || isThrown) return;
+    if (isSleeping) return; // already woken by resetSleepTimer above
+
+    const rect = tama.getBoundingClientRect();
+    const cx = rect.left + CHAR_W / 2;
+    const cy = rect.top + CHAR_H / 3;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    const maxOff = 0.8;
+    const ox = (dx / (dist || 1)) * maxOff;
+    const oy = (dy / (dist || 1)) * maxOff;
+    eyeL.setAttribute('x', String(6 + ox));
+    eyeL.setAttribute('y', String(4 + oy));
+    eyeR.setAttribute('x', String(9 + ox));
+    eyeR.setAttribute('y', String(4 + oy));
+  });
+
+  // === KONAMI CODE ===
+  const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let konamiIndex = 0;
+  window.addEventListener('keydown', (e) => {
+    resetSleepTimer();
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (key === konamiCode[konamiIndex]) {
+      konamiIndex++;
+      if (konamiIndex === konamiCode.length) {
+        konamiIndex = 0;
+        activateKonami();
+      }
+    } else {
+      konamiIndex = 0;
+    }
+  });
+
+  function activateKonami() {
+    resetSleepTimer();
+    tama.style.transform = 'scale(2)';
+    tama.style.transition = 'transform 0.3s ease-out';
+    showBubble("POWER MODE ACTIVATED! 🌟✨");
+    // Create confetti
+    for (let i = 0; i < 20; i++) {
+      const confetti = document.createElement('div');
+      confetti.style.cssText = 'position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:999;background:' + ['#c45d3e','#d4956a','#2d6a4f','#7c3aed','#3178c6'][i%5];
+      const rect = tama.getBoundingClientRect();
+      confetti.style.left = rect.left + CHAR_W/2 + 'px';
+      confetti.style.top = rect.top + 'px';
+      document.body.appendChild(confetti);
+      const angle = (Math.PI * 2 / 20) * i;
+      const speed = 100 + Math.random() * 150;
+      let cx = parseFloat(confetti.style.left), cy = parseFloat(confetti.style.top);
+      let vx = Math.cos(angle) * speed, vy = Math.sin(angle) * speed - 200;
+      const start = performance.now();
+      function animConfetti(t) {
+        const dt = (t - start) / 1000;
+        confetti.style.left = cx + vx * dt + 'px';
+        confetti.style.top = cy + vy * dt + 500 * dt * dt + 'px';
+        confetti.style.opacity = String(Math.max(0, 1 - dt));
+        if (dt < 1.5) requestAnimationFrame(animConfetti);
+        else confetti.remove();
+      }
+      requestAnimationFrame(animConfetti);
+    }
+    setTimeout(() => {
+      tama.style.transform = 'scale(1)';
+      showBubble("That was fun! Do it again! 🎮");
+    }, 5000);
+  }
+</script>
