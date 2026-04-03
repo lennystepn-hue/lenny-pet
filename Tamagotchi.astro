@@ -1062,7 +1062,25 @@ const thrownComments = [
     else if (visitCount < 25) greeting = "We're basically best friends now. Visit #" + visitCount + " ❤️";
     else greeting = "Visit #" + visitCount + "?! You're obsessed with me 😄";
     setTimeout(() => showBubble(greeting), 800);
-    (function loop() { setTimeout(() => { jumpRandom(); loop(); }, 6000 + Math.random() * 6000); })();
+    // Jump loop
+    (function jumpLoop() { setTimeout(() => { jumpRandom(); jumpLoop(); }, 6000 + Math.random() * 6000); })();
+
+    // Random idle chatter (independent of jumps)
+    (function chatterLoop() {
+      setTimeout(() => {
+        if (!isDragging && !isThrown && !isBalloon && !isSleeping) {
+          const pool = isNightInLisbon() ? comments.concat(nightComments) : comments;
+          // Also try card-specific comment
+          if (currentTile && Math.random() < 0.4) {
+            const cardComment = getCardComment(currentTile);
+            if (cardComment) { showBubble(cardComment); chatterLoop(); return; }
+          }
+          showBubble(pick(pool));
+        }
+        chatterLoop();
+      }, 12000 + Math.random() * 10000);
+    })();
+
     scheduleCoffee();
   }, 3000);
 
@@ -1238,18 +1256,16 @@ const thrownComments = [
     isSitting = true;
     body.classList.remove('jumping', 'squished');
     body.classList.add('sitting');
-    // Shorten legs + move shoes up
     if (legL) { legL.setAttribute('height', '1'); }
     if (legR) { legR.setAttribute('height', '1'); }
     if (shoeL) { shoeL.setAttribute('y', '12'); }
     if (shoeR) { shoeR.setAttribute('y', '12'); }
-    if (Math.random() < 0.4) {
-      showBubble(pick([
-        "*sits down*", "Taking a break", "Leg day? No thanks.",
-        "Ahh, much better", "I could sit here all day",
-        "*relaxes*", "Nice view from here", "Comfy card 😌",
-      ]));
-    }
+    showBubble(pick([
+      "*sits down*", "Taking a break", "Leg day? No thanks.",
+      "Ahh, much better", "I could sit here all day",
+      "*relaxes*", "Nice view from here", "Comfy card 😌",
+      "Don't mind me, just chilling", "Pixel legs get tired too",
+    ]));
   }
 
   function standUp() {
