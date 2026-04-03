@@ -1,6 +1,9 @@
 ---
 const comments = [
   "I built this site with Claude 😎",
+  "I'm open source btw → github.com/lennystepn-hue/lenny-pet",
+  "Fork me on GitHub! 🍴",
+  "Star my repo and I'll do a backflip",
   "Click me!",
   "TypeScript > JavaScript, fight me",
   "Currently vibing in Lisbon ☀️",
@@ -359,8 +362,12 @@ const thrownComments = [
   #tama-body.floating { animation: tama-float 1.5s ease-in-out infinite; }
 
   @keyframes tama-sleep {
-    0%, 100% { transform: rotate(90deg) translateY(0); }
-    50% { transform: rotate(90deg) translateY(-2px); }
+    0%, 100% { transform: rotate(90deg) translateX(8px) translateY(6px); }
+    50% { transform: rotate(90deg) translateX(8px) translateY(4px); }
+  }
+  #tama-body.falling-asleep {
+    transition: transform 1s ease-in-out;
+    transform: rotate(90deg) translateX(8px) translateY(6px);
   }
   #tama-body.sleeping { animation: tama-sleep 3s ease-in-out infinite; }
   @keyframes tama-sit {
@@ -390,6 +397,11 @@ const thrownComments = [
 
 <script define:vars={{ comments, angryComments, thrownComments, nightComments, sleepComments, wakeUpComments, cardCommentMap }}>
   const CHAR_W = 32, CHAR_H = 32;
+
+  // === VISIT COUNTER ===
+  let visitCount = parseInt(localStorage.getItem('lenny-pet-visits') || '0') + 1;
+  localStorage.setItem('lenny-pet-visits', String(visitCount));
+  const originalTitle = document.title;
   const tama = document.getElementById('tamagotchi');
   const body = document.getElementById('tama-body');
   const bubble = document.getElementById('tama-bubble');
@@ -518,9 +530,15 @@ const thrownComments = [
     mouthEl.setAttribute('height', '1.5');
     mouthEl.setAttribute('rx', '0.75');
 
-    // If near top of viewport, show bubble below instead of above
+    // If sleeping (rotated 90deg) or near top of viewport, adjust bubble position
     const tamaRect = tama.getBoundingClientRect();
-    if (tamaRect.top < 60) {
+    if (isSleeping) {
+      // When lying down, bubble goes above (which is to the left visually)
+      bubble.style.bottom = '100%';
+      bubble.style.top = 'auto';
+      bubble.style.marginTop = '0';
+      bubble.style.marginBottom = '12px';
+    } else if (tamaRect.top < 60) {
       bubble.style.bottom = 'auto';
       bubble.style.top = '100%';
       bubble.style.marginTop = '8px';
@@ -587,6 +605,7 @@ const thrownComments = [
   function balloonReturn() {
     isBalloon = true;
     isThrown = false;
+    document.title = '🎈 Floating... | ' + originalTitle;
     body.classList.remove('thrown', 'grabbed', 'jumping');
     body.classList.add('floating');
     balloonEl.style.display = 'block';
@@ -624,6 +643,7 @@ const thrownComments = [
       if (posY <= targetY) {
         // Arrived!
         isBalloon = false;
+        document.title = originalTitle;
         body.classList.remove('floating');
         balloonEl.style.display = 'none';
         currentTile = target;
@@ -691,6 +711,7 @@ const thrownComments = [
       isThrown = true;
       body.classList.add('thrown');
       setFace('dizzy');
+      document.title = '😱 AHHH! | ' + originalTitle;
       if (throwCount >= 3 && throwCount % 3 === 0) {
         showBubble(pick([
           "THAT'S IT. " + throwCount + " TIMES?! 🔥",
@@ -739,6 +760,7 @@ const thrownComments = [
           if (posY + CHAR_H >= tileTop && posY + CHAR_H <= tileBottom + 20) {
             isThrown = false;
             body.classList.remove('thrown');
+            document.title = originalTitle;
             placeAtPositionOnTile(tile, posX + CHAR_W / 2, posY + CHAR_H / 2, false);
             setFace('normal');
             setTimeout(() => showBubble("..ouch 😵"), 300);
@@ -822,6 +844,7 @@ const thrownComments = [
   let clickStart = 0;
   let lastClickTime = 0;
   let throwCount = 0;
+  let rapidClicks = [];
   body.addEventListener('mousedown', () => { clickStart = Date.now(); });
   body.addEventListener('mouseup', (e) => {
     if (Date.now() - clickStart < 200 && !isDragging && !isThrown) {
@@ -843,6 +866,38 @@ const thrownComments = [
         return;
       }
       lastClickTime = now;
+
+      // Track rapid clicks for dance mode
+      rapidClicks.push(now);
+      rapidClicks = rapidClicks.filter(t => now - t < 2000);
+      if (rapidClicks.length >= 5) {
+        rapidClicks = [];
+        // DANCE PARTY!
+        body.classList.remove('squished', 'jumping', 'sitting');
+        showBubble(pick(["DJ LENNY PET IN THE HOUSE 🎵", "DANCE PARTY! 🕺", "Boots and cats and boots and cats 🎶", "Untz untz untz 🎧", "*breakdances*"]));
+        // Spawn music notes
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            const note = document.createElement('span');
+            note.textContent = pick(['🎵', '🎶', '🎤', '🎧', '🕺']);
+            note.style.cssText = 'position:absolute;font-size:14px;pointer-events:none;z-index:60;';
+            const rect = tama.getBoundingClientRect();
+            note.style.left = (rect.left + window.scrollX + (Math.random() - 0.5) * 60) + 'px';
+            note.style.top = (rect.top + window.scrollY) + 'px';
+            document.body.appendChild(note);
+            const sX = parseFloat(note.style.left), sY = parseFloat(note.style.top), sT = performance.now();
+            function floatNote(t) {
+              const dt = (t - sT) / 1000;
+              note.style.top = (sY - dt * 50) + 'px';
+              note.style.left = (sX + Math.sin(dt * 4) * 15) + 'px';
+              note.style.opacity = String(Math.max(0, 1 - dt / 2));
+              if (dt < 2) requestAnimationFrame(floatNote); else note.remove();
+            }
+            requestAnimationFrame(floatNote);
+          }, i * 200);
+        }
+        return; // skip normal click behavior
+      }
 
       body.classList.remove('squished');
       void body.offsetWidth;
@@ -951,14 +1006,64 @@ const thrownComments = [
     }
   }
 
+  // === COFFEE DRINKING ===
+  let coffeeCount = 0;
+  const maxCups = 8;
+  const cups = [];
+
+  function drinkCoffee() {
+    if (isDragging || isThrown || isSleeping || isBalloon) return;
+
+    showBubble(pick(["Coffee break! ☕", "Espresso time!", "Need caffeine...", "Bica por favor!", "Double shot, no sugar", "This is my 4th today", "Lisbon coffee is the best", "☕ *sips aggressively*"]));
+
+    // After drinking, leave cup on the card
+    setTimeout(() => {
+      if (!currentTile) return;
+      const cup = document.createElement('span');
+      cup.textContent = '☕';
+      cup.style.cssText = 'position:absolute;font-size:10px;opacity:0.5;pointer-events:none;z-index:40;transition:opacity 0.5s;';
+      const r = currentTile.getBoundingClientRect();
+      const sx = window.scrollX, sy = window.scrollY;
+      cup.style.left = (r.left + sx + Math.random() * (r.width - 16) + 4) + 'px';
+      cup.style.top = (r.top + sy - 14) + 'px';
+      document.body.appendChild(cup);
+      cups.push(cup);
+      coffeeCount++;
+
+      if (cups.length > maxCups) {
+        const old = cups.shift();
+        old.style.opacity = '0';
+        setTimeout(() => old.remove(), 500);
+      }
+
+      if (coffeeCount >= 5) {
+        showBubble(pick(["I might have a problem ☕☕☕", "That's cup #" + coffeeCount, "My blood is 90% espresso", "Jittery? Me? Never. *shakes*"]));
+      }
+    }, 3000);
+  }
+
+  function scheduleCoffee() {
+    setTimeout(() => {
+      drinkCoffee();
+      scheduleCoffee();
+    }, 45000 + Math.random() * 30000);
+  }
+
   // === INIT ===
   setTimeout(() => {
     const tiles = getVisibleTiles();
     if (!tiles.length) return;
     tama.style.display = 'block';
     placeOnTile(tiles[0], false);
-    setTimeout(() => showBubble("Hey! I'm Lenny's pet 👋"), 800);
+    let greeting;
+    if (visitCount === 1) greeting = "Hey! I'm Lenny's pet 👋 First time here?";
+    else if (visitCount < 5) greeting = "Welcome back! Visit #" + visitCount + " 👋";
+    else if (visitCount < 10) greeting = "Oh it's YOU again! Visit #" + visitCount + " 😏";
+    else if (visitCount < 25) greeting = "We're basically best friends now. Visit #" + visitCount + " ❤️";
+    else greeting = "Visit #" + visitCount + "?! You're obsessed with me 😄";
+    setTimeout(() => showBubble(greeting), 800);
     (function loop() { setTimeout(() => { jumpRandom(); loop(); }, 6000 + Math.random() * 6000); })();
+    scheduleCoffee();
   }, 3000);
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -1070,17 +1175,29 @@ const thrownComments = [
   function fallAsleep() {
     if (isDragging || isThrown || isBalloon) return;
     isSleeping = true;
+    document.title = '💤 zzZ... | ' + originalTitle;
     isSitting = false;
+    standUp(); // restore legs first
     body.classList.remove('jumping', 'squished', 'sitting');
-    body.classList.add('sleeping');
+
     // Closed eyes
     eyeL.setAttribute('height', '0.3');
     eyeR.setAttribute('height', '0.3');
-    // Sleeping mouth
     mouthEl.setAttribute('width', '1.5');
     mouthEl.setAttribute('height', '0.3');
-    // Show zzZ in speech bubble, cycling
-    showBubble('💤 zzZ...');
+
+    // Phase 1: smooth transition to lying down (1s)
+    body.classList.add('falling-asleep');
+    showBubble('💤 *yawns*...');
+
+    // Phase 2: after transition, switch to breathing animation
+    setTimeout(() => {
+      body.classList.remove('falling-asleep');
+      body.classList.add('sleeping');
+      showBubble('💤 zzZ...');
+    }, 1000);
+
+    // Cycle sleep bubbles
     sleepBubbleInterval = setInterval(() => {
       if (!isSleeping) return;
       showBubble(pick(['💤 zzZ...', '💤 ...zzZzz...', '💤 *snoring*', '💤 five more minutes...', '💤 *dreaming of code*', '💤 ...merge conflict...no...', '💤 ...deploying...zzZ...', '💤 *mumbles* ship it...']));
@@ -1089,8 +1206,9 @@ const thrownComments = [
 
   function wakeUp() {
     isSleeping = false;
+    document.title = originalTitle;
     clearInterval(sleepBubbleInterval);
-    body.classList.remove('sleeping');
+    body.classList.remove('sleeping', 'falling-asleep');
     setFace('normal');
     showBubble(pick(wakeUpComments));
     // Jump surprise
@@ -1170,9 +1288,50 @@ const thrownComments = [
     eyeR.setAttribute('y', String(4 + oy));
   });
 
+  // === PET HIM = HEARTS ===
+  let lastPetTime = 0;
+  let petStreak = 0;
+  body.addEventListener('mousemove', (e) => {
+    if (isDragging || isSleeping) return;
+    const now = Date.now();
+    if (now - lastPetTime > 500) { // slow movement = petting
+      petStreak++;
+      lastPetTime = now;
+      if (petStreak >= 3) {
+        // Spawn a heart
+        const heart = document.createElement('span');
+        heart.textContent = pick(['❤️', '💕', '🧡', '💛']);
+        heart.style.cssText = 'position:absolute;font-size:12px;pointer-events:none;z-index:60;';
+        const rect = tama.getBoundingClientRect();
+        heart.style.left = (rect.left + window.scrollX + Math.random() * CHAR_W) + 'px';
+        heart.style.top = (rect.top + window.scrollY - 10) + 'px';
+        document.body.appendChild(heart);
+
+        const startY = parseFloat(heart.style.top);
+        const startX = parseFloat(heart.style.left);
+        const startT = performance.now();
+        function floatHeart(t) {
+          const dt = (t - startT) / 1000;
+          heart.style.top = (startY - dt * 40) + 'px';
+          heart.style.left = (startX + Math.sin(dt * 3) * 8) + 'px';
+          heart.style.opacity = String(Math.max(0, 1 - dt / 1.5));
+          if (dt < 1.5) requestAnimationFrame(floatHeart);
+          else heart.remove();
+        }
+        requestAnimationFrame(floatHeart);
+
+        if (petStreak === 3) showBubble(pick(["That's nice 🥰", "Aww 💕", "*purrs in pixel*", "More pets please!", "Best user ever ❤️"]));
+        if (petStreak === 8) showBubble("I'm a pixel, not a cat... but don't stop 😊");
+      }
+    }
+  });
+  // Reset pet streak when mouse leaves the tama body
+  body.addEventListener('mouseleave', () => { petStreak = 0; });
+
   // === KONAMI CODE ===
   const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   let konamiIndex = 0;
+  let secretBuffer = '';
   window.addEventListener('keydown', (e) => {
     resetSleepTimer();
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -1184,6 +1343,42 @@ const thrownComments = [
       }
     } else {
       konamiIndex = 0;
+    }
+
+    // Secret word "lenny"
+    if (e.key.length === 1) {
+      secretBuffer += e.key.toLowerCase();
+      if (secretBuffer.length > 10) secretBuffer = secretBuffer.slice(-10);
+      if (secretBuffer.endsWith('lenny')) {
+        secretBuffer = '';
+        showBubble("YOU SUMMONED ME! ✨🔮✨");
+        body.classList.remove('jumping');
+        void body.offsetWidth;
+        body.classList.add('jumping');
+        // Confetti burst
+        for (let i = 0; i < 15; i++) {
+          const star = document.createElement('span');
+          star.textContent = pick(['✨', '⭐', '🌟', '💫']);
+          star.style.cssText = 'position:fixed;font-size:16px;pointer-events:none;z-index:999;';
+          const rect = tama.getBoundingClientRect();
+          star.style.left = rect.left + CHAR_W/2 + 'px';
+          star.style.top = rect.top + 'px';
+          document.body.appendChild(star);
+          const angle = (Math.PI * 2 / 15) * i;
+          const speed = 80 + Math.random() * 120;
+          let sx = parseFloat(star.style.left), sy = parseFloat(star.style.top);
+          let svx = Math.cos(angle) * speed, svy = Math.sin(angle) * speed - 150;
+          const st = performance.now();
+          function animStar(t) {
+            const dt = (t - st) / 1000;
+            star.style.left = sx + svx * dt + 'px';
+            star.style.top = sy + svy * dt + 400 * dt * dt + 'px';
+            star.style.opacity = String(Math.max(0, 1 - dt / 1.2));
+            if (dt < 1.2) requestAnimationFrame(animStar); else star.remove();
+          }
+          requestAnimationFrame(animStar);
+        }
+      }
     }
   });
 
@@ -1220,4 +1415,29 @@ const thrownComments = [
       showBubble("That was fun! Do it again! 🎮");
     }, 5000);
   }
+
+  // === TAB VISIBILITY — "You LEFT me!" ===
+  let tabLeftTime = null;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      tabLeftTime = Date.now();
+    } else if (tabLeftTime) {
+      const gone = Math.round((Date.now() - tabLeftTime) / 1000);
+      tabLeftTime = null;
+      resetSleepTimer();
+      if (gone > 5) {
+        const mins = Math.floor(gone / 60);
+        const secs = gone % 60;
+        const timeStr = mins > 0 ? mins + 'm ' + secs + 's' : secs + 's';
+        showBubble(pick([
+          "You LEFT me! For " + timeStr + "! 😭",
+          "I was alone for " + timeStr + "... 😢",
+          timeStr + " without you. I counted.",
+          "Oh NOW you're back? After " + timeStr + "?",
+          "I almost mass deleted everything in those " + timeStr,
+          mins > 5 ? "I thought you forgot about me..." : "That was quick. Miss me? 😏",
+        ]));
+      }
+    }
+  });
 </script>
